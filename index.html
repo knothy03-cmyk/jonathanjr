@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonathan Meneses Jr. — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --ink-soft: #5a564f;
+    --ink-faint: #9a9590;
+    --paper: #f5f2ed;
+    --paper-warm: #ede9e2;
+    --accent: #c84b1f;
+    --accent-light: #f0d9d0;
+    --rule: rgba(26,24,20,0.12);
+    --ff-display: 'Bebas Neue', sans-serif;
+    --ff-body: 'DM Sans', sans-serif;
+    --ff-mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--ff-body);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ─────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(245,242,237,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: var(--ff-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 5rem;
+    border-right: 1px solid var(--rule);
+  }
+  .hero-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: var(--ff-display);
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+    max-width: 36ch;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    transition: all 0.2s;
+    cursor: pointer;
+    background: transparent;
+  }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  .btn-fill { background: var(--accent); border-color: var(--accent); color: white; }
+  .btn-fill:hover { background: #a03a14; border-color: #a03a14; color: white; }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 6rem 4rem;
+    background: var(--paper-warm);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-photo-wrap {
+    width: 300px; height: 370px;
+    position: relative;
+  }
+  .hero-photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 10px -10px -10px 10px;
+    border: 2px solid var(--accent);
+    z-index: 0;
+  }
+  .hero-photo {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: top;
+    position: relative; z-index: 1;
+    filter: grayscale(20%);
+  }
+  .hero-photo-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #d4c9bb 0%, #b8ab9c 100%);
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.5rem;
+  }
+  .hero-initials {
+    font-family: var(--ff-display);
+    font-size: 5rem;
+    color: var(--paper);
+    letter-spacing: 0.1em;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    width: 100%;
+    max-width: 300px;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: var(--ff-display);
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 0.25rem;
+  }
+
+  /* ── SECTION BASE ────────────────────────── */
+  section { padding: 6rem 5rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 3.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .section-num {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  /* ── SKILLS ──────────────────────────────── */
+  #skills { background: var(--ink); color: var(--paper); }
+  #skills .section-title { color: var(--paper); }
+  #skills .section-num { color: var(--accent); }
+  #skills .section-header { border-color: rgba(245,242,237,0.15); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2px;
+    background: rgba(245,242,237,0.08);
+    border: 2px solid rgba(245,242,237,0.08);
+  }
+  .skill-cat {
+    background: var(--ink);
+    padding: 2.5rem;
+    border: 2px solid rgba(245,242,237,0.06);
+    transition: background 0.25s;
+  }
+  .skill-cat:hover { background: #2a2820; }
+  .skill-cat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    font-family: var(--ff-mono);
+  }
+  .skill-cat-title {
+    font-family: var(--ff-display);
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    color: var(--paper);
+    margin-bottom: 1.5rem;
+    line-height: 1;
+  }
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .skill-list li {
+    font-size: 0.85rem;
+    color: rgba(245,242,237,0.65);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .skill-list li::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── EXPERIENCE ──────────────────────────── */
+  #experience { background: var(--paper-warm); }
+  .exp-timeline { position: relative; }
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 130px; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--rule);
+  }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 0 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-item::after {
+    content: '';
+    position: absolute;
+    left: 124px; top: 2.75rem;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--paper-warm);
+  }
+  .exp-year {
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    padding-top: 0.3rem;
+    text-align: right;
+    padding-right: 2rem;
+    line-height: 1.5;
+  }
+  .exp-body {}
+  .exp-role {
+    font-family: var(--ff-display);
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 0.35rem;
+  }
+  .exp-company {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    display: flex; gap: 0.75rem;
+    line-height: 1.55;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    color: var(--accent);
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  /* ── ABOUT ───────────────────────────────── */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .about-left {
+    padding: 6rem 5rem;
+    border-right: 1px solid var(--rule);
+  }
+  .about-right {
+    padding: 6rem 5rem;
+    background: var(--accent);
+    color: white;
+  }
+  .about-right .section-num { color: rgba(255,255,255,0.6); }
+  .about-right .section-title { color: white; }
+  .about-right .section-header { border-color: rgba(255,255,255,0.25); }
+  .about-text {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    margin-bottom: 2.5rem;
+  }
+  .contact-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .contact-list li {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.9rem;
+  }
+  .contact-label {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    width: 70px;
+    flex-shrink: 0;
+  }
+  .contact-val { color: var(--ink); font-weight: 400; }
+  .contact-val a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+  .contact-val a:hover { border-color: var(--accent); color: var(--accent); }
+
+  .soft-skills-wrap { margin-top: 1.5rem; }
+  .soft-skill-tag {
+    display: inline-block;
+    margin: 0.3rem 0.3rem 0.3rem 0;
+    padding: 0.35rem 0.9rem;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: white;
+    text-transform: uppercase;
+  }
+
+  /* ── EDUCATION ───────────────────────────── */
+  #education {
+    background: var(--paper);
+    text-align: center;
+    padding: 6rem 5rem;
+  }
+  #education .section-header {
+    justify-content: center;
+  }
+  .edu-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1.5px solid var(--rule);
+    padding: 3rem 5rem;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .edu-card::before {
+    content: '';
+    position: absolute;
+    top: -1.5px; left: 2rem; right: 2rem;
+    height: 3px;
+    background: var(--accent);
+  }
+  .edu-degree {
+    font-family: var(--ff-display);
+    font-size: 2rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .edu-school {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .edu-year {
+    font-family: var(--ff-mono);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    margin-top: 0.5rem;
+  }
+
+  /* ── FOOTER ──────────────────────────────── */
+  footer {
+    background: var(--ink);
+    padding: 3rem 5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    color: rgba(245,242,237,0.4);
+    font-size: 0.8rem;
+    font-family: var(--ff-mono);
+    letter-spacing: 0.05em;
+  }
+  .footer-logo {
+    font-family: var(--ff-display);
+    font-size: 1.8rem;
+    color: var(--paper);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── PROJECTS ────────────────────────────── */
+  #projects { background: var(--paper); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  .project-card {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(26,24,20,0.1);
+  }
+  .project-thumb {
+    width: 100%; height: 200px;
+    background: var(--paper-warm);
+    display: flex; align-items: center; justify-content: center;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--ff-display);
+    font-size: 3rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    position: relative;
+    overflow: hidden;
+  }
+  .project-thumb-graphic {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .project-thumb svg { opacity: 0.18; }
+  .project-thumb-label {
+    position: relative; z-index: 1;
+    font-family: var(--ff-display);
+    font-size: 2.5rem;
+    color: var(--ink);
+    opacity: 0.35;
+    letter-spacing: 0.05em;
+  }
+  .project-thumb-tag {
+    position: absolute; top: 1rem; right: 1rem;
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: white;
+    padding: 0.3rem 0.7rem;
+  }
+  .project-body { padding: 1.75rem; }
+  .project-title {
+    font-family: var(--ff-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+  .project-tag {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+  }
+  .project-link {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    transition: opacity 0.2s;
+  }
+  .project-link:hover { opacity: 0.7; }
+  .project-placeholder-note {
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    margin-top: 2.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px dashed var(--rule);
+    line-height: 1.6;
+  }
+
+  /* ── SOCIAL LINKS ────────────────────────── */
+  #social { background: var(--paper-warm); padding: 5rem 5rem; }
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: 0;
+  }
+  .social-card {
+    background: var(--paper-warm);
+    padding: 2.5rem 2rem;
+    display: flex; flex-direction: column; gap: 0.75rem;
+    text-decoration: none;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .social-card:hover { background: var(--paper); }
+  .social-card:hover .social-arrow { transform: translate(3px, -3px); }
+  .social-icon {
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+  }
+  .social-platform {
+    font-family: var(--ff-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .social-handle {
+    font-family: var(--ff-mono);
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.06em;
+  }
+  .social-arrow {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    font-size: 1rem;
+    color: var(--ink-faint);
+    transition: transform 0.2s;
+  }
+
+  /* ── CONTACT ─────────────────────────────── */
+  #contact {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 0;
+    padding: 0;
+    background: var(--ink);
+  }
+  .contact-left {
+    padding: 6rem 4rem 6rem 5rem;
+    border-right: 1px solid rgba(245,242,237,0.1);
+  }
+  .contact-left .section-num { color: var(--accent); }
+  .contact-left .section-title { color: var(--paper); }
+  .contact-left .section-header { border-color: rgba(245,242,237,0.12); }
+  .contact-tagline {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(245,242,237,0.6);
+    line-height: 1.85;
+    margin-bottom: 3rem;
+    max-width: 30ch;
+  }
+  .contact-info-list { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-info-item { display: flex; flex-direction: column; gap: 0.25rem; }
+  .contact-info-label {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .contact-info-val {
+    font-size: 0.95rem;
+    color: rgba(245,242,237,0.85);
+  }
+  .contact-info-val a { color: rgba(245,242,237,0.85); text-decoration: none; border-bottom: 1px solid rgba(245,242,237,0.2); transition: border-color 0.2s; }
+  .contact-info-val a:hover { border-color: var(--accent); }
+
+  .contact-right {
+    padding: 6rem 5rem 6rem 4rem;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label {
+    font-family: var(--ff-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,242,237,0.45);
+  }
+  .form-input, .form-textarea {
+    background: rgba(245,242,237,0.05);
+    border: 1px solid rgba(245,242,237,0.15);
+    color: var(--paper);
+    font-family: var(--ff-body);
+    font-size: 0.9rem;
+    padding: 0.85rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+    width: 100%;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(245,242,237,0.25); }
+  .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+  .form-textarea { min-height: 130px; }
+  .form-submit {
+    align-self: flex-start;
+    background: var(--accent);
+    border: none;
+    color: white;
+    font-family: var(--ff-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .form-submit:hover { background: #a03a14; }
+  .form-submit:active { transform: scale(0.98); }
+  .form-note {
+    font-family: var(--ff-mono);
+    font-size: 0.7rem;
+    color: rgba(245,242,237,0.3);
+    line-height: 1.5;
+  }
+  .form-success {
+    display: none;
+    padding: 1rem 1.25rem;
+    border: 1px solid rgba(200,75,31,0.5);
+    color: var(--accent);
+    font-family: var(--ff-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    margin-top: 0.5rem;
+  }
+
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease both; }
+  .fd1 { animation-delay: 0.1s; }
+  .fd2 { animation-delay: 0.25s; }
+  .fd3 { animation-delay: 0.4s; }
+  .fd4 { animation-delay: 0.55s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.7rem; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 2rem 4rem; }
+    section { padding: 4rem 2rem; }
+    #about { grid-template-columns: 1fr; }
+    .about-left, .about-right { padding: 4rem 2rem; border-right: none; }
+    .exp-timeline::before { left: 0; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-item::after { display: none; }
+    .exp-year { text-align: left; padding: 0 0 0.5rem 0; }
+    .form-row { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; }
+    .contact-left, .contact-right { padding: 4rem 2rem; border-right: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem; }
+    #social { padding: 4rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">J.M.Jr</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag fade-up fd1">Available for opportunities</p>
+    <h1 class="hero-name fade-up fd2">Jonathan<br><span>Meneses</span><br>Jr.</h1>
+    <p class="hero-desc fade-up fd3">Versatile professional blending technical support, automotive sales, and creative design into one adaptive skill set. Four years of customer-facing excellence and a passion for compelling visuals.</p>
+    <div class="hero-cta fade-up fd4">
+      <a href="#experience" class="btn btn-fill">View Experience</a>
+      <a href="#about" class="btn">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-wrap fade-up fd2">
+      <div class="hero-photo-placeholder">
+        <div class="hero-initials">JM</div>
+      </div>
+    </div>
+    <div class="hero-stats fade-up fd3">
+      <div class="hero-stat">
+        <div class="hero-stat-num">4+</div>
+        <div class="hero-stat-label">Years Tech Support</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">3+</div>
+        <div class="hero-stat-label">Years Auto Sales</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">10+</div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Industries</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Skill Set</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-cat">
+      <div class="skill-cat-label">Domain 01</div>
+      <div class="skill-cat-title">Technical Support & IT</div>
+      <ul class="skill-list">
+        <li>Zendesk CRM</li>
+        <li>Windows, macOS, Android, iOS</li>
+        <li>Software Installation & Configuration</li>
+        <li>Microsoft 365 & Google Workspace</li>
+        <li>Ticket Management & SLA Tracking</li>
+        <li>Network Troubleshooting</li>
+      </ul>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-label">Domain 02</div>
+      <div class="skill-cat-title">Automotive Sales</div>
+      <ul class="skill-list">
+        <li>Dealership CRM Tools</li>
+        <li>Lead Management System (LMS)</li>
+        <li>Vehicle Feature Demonstration</li>
+        <li>Sales Pipeline Management</li>
+        <li>Financing & Lease Presentation</li>
+        <li>Trade-in Evaluation</li>
+      </ul>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-label">Domain 03</div>
+      <div class="skill-cat-title">Graphic Design</div>
+      <ul class="skill-list">
+        <li>Adobe Photoshop & Illustrator</li>
+        <li>CorelDRAW</li>
+        <li>Branding & Logo Design</li>
+        <li>Social Media Graphics</li>
+        <li>Print Design (brochures, banners)</li>
+        <li>Photo Editing & Optimization</li>
+      </ul>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-label">Domain 04</div>
+      <div class="skill-cat-title">Video & Content</div>
+      <ul class="skill-list">
+        <li>CapCut Pro</li>
+        <li>Canva</li>
+        <li>Short-form Video Editing</li>
+        <li>Viral Content Creation</li>
+        <li>Trending Audio & Captions</li>
+        <li>Audience Retention Techniques</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+  </div>
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-year">Nov 2021<br>— Present</div>
+      <div class="exp-body">
+        <div class="exp-role">Technical Support Representative</div>
+        <div class="exp-company">TTEC Philippines — Novaliches</div>
+        <ul class="exp-bullets">
+          <li>Delivered technical support to customers via phone and email across software, connectivity, and mobile device issues.</li>
+          <li>Provided step-by-step guidance for device setup, software installation, and network connectivity.</li>
+          <li>Documented recurring issues to contribute to internal knowledge base improvements.</li>
+          <li>Collaborated with Tier 2 support and engineering teams to escalate unresolved cases.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-year">Aug 2025<br>— Present</div>
+      <div class="exp-body">
+        <div class="exp-role">Freelance Content Creator</div>
+        <div class="exp-company">Self-Employed</div>
+        <ul class="exp-bullets">
+          <li>Produced and edited short-form video content optimized for audience retention and engagement.</li>
+          <li>Created viral-style edits using trending audio, captions, zoom effects, and pacing techniques.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-year">Feb 2017<br>— Sep 2020</div>
+      <div class="exp-body">
+        <div class="exp-role">Automotive Sales Associate</div>
+        <div class="exp-company">ANC Group / Suzuki Auto Quezon Ave</div>
+        <ul class="exp-bullets">
+          <li>Greeted and qualified prospective buyers, guiding them through vehicle selection with test drives and feature walkarounds.</li>
+          <li>Managed leads, appointments, and follow-ups via dealership CRM and Lead Management System.</li>
+          <li>Presented financing and lease options in collaboration with the finance department.</li>
+          <li>Handled trade-in evaluations and maintained current knowledge of inventory and manufacturer incentives.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-year">May 2015<br>— Apr 2016</div>
+      <div class="exp-body">
+        <div class="exp-role">Area Coordinator</div>
+        <div class="exp-company">PCN Promo Pro — Mandaluyong City</div>
+        <ul class="exp-bullets">
+          <li>Supervised multiple teams across designated locations, ensuring alignment with company goals.</li>
+          <li>Scheduled staff shifts, monitored attendance, and conducted regular site visits for quality control.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-year">Oct 2014<br>— Feb 2015</div>
+      <div class="exp-body">
+        <div class="exp-role">Graphic Artist</div>
+        <div class="exp-company">Bengel Digital Print and Signs — Quezon Ave</div>
+        <ul class="exp-bullets">
+          <li>Designed logos, flyers, social media graphics, banners, and promotional materials aligned with client brand guidelines.</li>
+          <li>Utilized Adobe Photoshop, Illustrator, and CorelDRAW to deliver high-quality print and digital assets.</li>
+          <li>Managed multiple projects from concept to final output, ensuring deadlines were consistently met.</li>
+          <li>Prepared print-ready files and liaised with vendors on color output and material specifications.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-year">Aug 2013<br>— Feb 2014</div>
+      <div class="exp-body">
+        <div class="exp-role">Layout Artist</div>
+        <div class="exp-company">LDG Production — Quezon Ave</div>
+        <ul class="exp-bullets">
+          <li>Developed visually balanced layouts for print and digital materials aligned with brand guidelines.</li>
+          <li>Collaborated with marketing teams to finalize designs ready for publication.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT / CONTACT -->
+<section id="about">
+  <div class="about-left">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">About</h2>
+    </div>
+    <p class="about-text">I'm a versatile professional with over a decade of experience spanning technical support, automotive sales, and creative design. What sets me apart is my ability to move fluidly between industries — whether I'm resolving a complex network issue, closing a vehicle deal, or crafting a brand identity from scratch.</p>
+    <p class="about-text">I bring strong communication skills, genuine patience, and sharp attention to detail to every role I take on. I thrive in fast-paced environments where adaptability is as important as expertise.</p>
+    <ul class="contact-list">
+      <li>
+        <span class="contact-label">Phone</span>
+        <span class="contact-val">+63 965 076 4297</span>
+      </li>
+      <li>
+        <span class="contact-label">Email</span>
+        <span class="contact-val"><a href="mailto:im_jonathan03@yahoo.com">im_jonathan03@yahoo.com</a></span>
+      </li>
+      <li>
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-val"><a href="https://www.linkedin.com/in/j-m-jr" target="_blank">linkedin.com/in/j-m-jr</a></span>
+      </li>
+      <li>
+        <span class="contact-label">Based in</span>
+        <span class="contact-val">Philippines</span>
+      </li>
+    </ul>
+  </div>
+  <div class="about-right">
+    <div class="section-header">
+      <span class="section-num" style="color:rgba(255,255,255,0.5)">04</span>
+      <h2 class="section-title" style="color:white">Soft Skills</h2>
+    </div>
+    <p style="font-size:0.95rem; font-weight:300; opacity:0.85; line-height:1.85; margin-bottom:2rem;">Beyond technical expertise, these human qualities drive how I show up for customers, teammates, and clients.</p>
+    <div class="soft-skills-wrap">
+      <span class="soft-skill-tag">Customer Communication</span>
+      <span class="soft-skill-tag">Active Listening</span>
+      <span class="soft-skill-tag">Problem Solving</span>
+      <span class="soft-skill-tag">Attention to Detail</span>
+      <span class="soft-skill-tag">Patience</span>
+      <span class="soft-skill-tag">Time Management</span>
+      <span class="soft-skill-tag">Adaptability</span>
+      <span class="soft-skill-tag">Team Collaboration</span>
+      <span class="soft-skill-tag">Quality Control</span>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Education</h2>
+  </div>
+  <div class="edu-card">
+    <div class="edu-degree">Bachelor of Science<br>in Information System</div>
+    <div class="edu-school">University of Caloocan City — Caloocan City</div>
+    <div class="edu-year">Class of 2013</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Projects</h2>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-graphic">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="55" stroke="#1a1814" stroke-width="3"/><path d="M30 60 Q60 20 90 60 Q60 100 30 60Z" stroke="#1a1814" stroke-width="3" fill="none"/><circle cx="60" cy="60" r="12" stroke="#c84b1f" stroke-width="3"/></svg>
+        </div>
+        <div class="project-thumb-label">BRAND</div>
+        <span class="project-thumb-tag">Design</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Brand Identity System</div>
+        <p class="project-desc">A complete visual identity for a local business — logo, color palette, typography guide, and branded collateral including business cards and signage.</p>
+        <div class="project-tags">
+          <span class="project-tag">Adobe Photoshop</span>
+          <span class="project-tag">CorelDRAW</span>
+          <span class="project-tag">Print Design</span>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1B8TwC35C8HTN6SSk3-nUEoAPAb6IwJp0?usp=drive_link" class="project-link">View Project →</a>
+      </div>
+    </div>
+
+
+    <div class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-graphic">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none"><rect x="20" y="20" width="35" height="35" rx="3" stroke="#1a1814" stroke-width="3"/><rect x="65" y="20" width="35" height="35" rx="3" stroke="#c84b1f" stroke-width="3"/><rect x="20" y="65" width="35" height="35" rx="3" stroke="#1a1814" stroke-width="3"/><rect x="65" y="65" width="35" height="35" rx="3" stroke="#1a1814" stroke-width="3"/></svg>
+        </div>
+        <div class="project-thumb-label">PRINT</div>
+        <span class="project-thumb-tag">Print Design</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Marketing Collateral</div>
+        <p class="project-desc">Designed flyers, brochures, Calling Cards. Managed print-ready file production and vendor coordination from concept to delivery.</p>
+        <div class="project-tags">
+          <span class="project-tag">Adobe Photoshop</span>
+          <span class="project-tag">Illustrator</span>
+          <span class="project-tag">Brochures</span>
+        </div>
+        <a href="https://drive.google.com/drive/folders/14Xpk86h_qHhDgb1pNHaUWsqus-YQ2t8Q?usp=drive_link" class="project-link">View Project →</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-thumb">
+        <div class="project-thumb-graphic">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none"><path d="M25 90 L25 30 L95 60 Z" stroke="#1a1814" stroke-width="3" fill="none"/><circle cx="75" cy="60" r="22" stroke="#c84b1f" stroke-width="2" stroke-dasharray="5 3"/></svg>
+        </div>
+        <div class="project-thumb-label">VIDEO</div>
+        <span class="project-thumb-tag">Video</span>
+      </div>
+      <div class="project-body">
+        <div class="project-title">Short-Form Video Edits</div>
+        <p class="project-desc">Produced short-form videos for social platforms — featuring trending audio, dynamic captions, and zoom transitions.</p>
+        <div class="project-tags">
+          <span class="project-tag">CapCut Pro</span>
+          <span class="project-tag">Canva</span>
+          <span class="project-tag">Content Strategy</span>
+        </div>
+        <a href="https://drive.google.com/drive/folders/1hWCEm53x081PW2T8hrpC5cvf4cxLJEVe?usp=drive_link" class="project-link">View Project →</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SOCIAL LINKS -->
+<section id="social">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2 class="section-title">Find Me Online</h2>
+  </div>
+  <div class="social-grid">
+
+    <a href="https://www.linkedin.com/in/j-m-jr" target="_blank" class="social-card">
+      <div class="social-icon">in</div>
+      <div class="social-platform">LinkedIn</div>
+      <div class="social-handle">linkedin.com/in/j-m-jr</div>
+      <span class="social-arrow">↗</span>
+    </a>
+
+    <a href="mailto:im_jonathan03@yahoo.com" class="social-card">
+      <div class="social-icon">@</div>
+      <div class="social-platform">Email</div>
+      <div class="social-handle">im_jonathan03@yahoo.com</div>
+      <span class="social-arrow">↗</span>
+    </a>
+
+    <a href="https://www.facebook.com/parakayshe" class="social-card">
+      <div class="social-icon">⊞</div>
+      <div class="social-platform">Facebook</div>
+      <div class="social-handle">Jonathan Meneses</div>
+      <span class="social-arrow">↗</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Get in Touch</h2>
+    </div>
+    <p class="contact-tagline">Have a project in mind, a role to fill, or just want to connect? I'm open to opportunities and collaborations.</p>
+    <ul class="contact-info-list">
+      <li class="contact-info-item">
+        <span class="contact-info-label">Email</span>
+        <span class="contact-info-val"><a href="mailto:im_jonathan03@yahoo.com">im_jonathan03@yahoo.com</a></span>
+      </li>
+      <li class="contact-info-item">
+        <span class="contact-info-label">Phone</span>
+        <span class="contact-info-val">+63 965 076 4297</span>
+      </li>
+      <li class="contact-info-item">
+        <span class="contact-info-label">LinkedIn</span>
+        <span class="contact-info-val"><a href="https://www.linkedin.com/in/j-m-jr" target="_blank">linkedin.com/in/j-m-jr</a></span>
+      </li>
+      <li class="contact-info-item">
+        <span class="contact-info-label">Location</span>
+        <span class="contact-info-val">Philippines</span>
+      </li>
+      <li class="contact-info-item">
+        <span class="contact-info-label">Response</span>
+        <span class="contact-info-val">Usually within 24 hours</span>
+      </li>
+    </ul>
+  </div>
+  <div class="contact-right">
+    <div class="contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="fname">First Name</label>
+          <input class="form-input" type="text" id="fname" placeholder="Juan">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="lname">Last Name</label>
+          <input class="form-input" type="text" id="lname" placeholder="dela Cruz">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="femail">Email Address</label>
+        <input class="form-input" type="email" id="femail" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="fsubject">Subject</label>
+        <input class="form-input" type="text" id="fsubject" placeholder="Project inquiry / Job opportunity / Collaboration">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="fmessage">Message</label>
+        <textarea class="form-textarea" id="fmessage" placeholder="Tell me a bit about what you're working on or what you're looking for…"></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit()">Send Message →</button>
+      <p class="form-note">This form will open your default email client pre-filled with your message.</p>
+      <div class="form-success" id="formSuccess">✓ Opening your email client… if nothing opened, email me directly at im_jonathan03@yahoo.com</div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-logo">J.M.Jr</div>
+  <div>© 2025 Jonathan Delos Santos Meneses Jr. — All rights reserved.</div>
+  <div>im_jonathan03@yahoo.com</div>
+</footer>
+
+</body>
+</html>
